@@ -1,4 +1,5 @@
 using Azure.Storage.Blobs;
+using Azure.Storage.Queues;
 using AzureBlobStorage.Api;
 using AzureBlobStorage.Api.Services;
 using Microsoft.OpenApi.Models;
@@ -13,7 +14,9 @@ var connectionString = builder.Configuration["AzureBlobStorage:ConnectionString"
         "Set AzureBlobStorage:ConnectionString in appsettings or environment variables.");
 
 builder.Services.AddSingleton(_ => new BlobServiceClient(connectionString));
+builder.Services.AddSingleton(_ => new QueueServiceClient(connectionString));
 builder.Services.AddScoped<IBlobStorageService, BlobStorageService>();
+builder.Services.AddScoped<IImageQueueService, ImageQueueService>();
 
 // ── API ───────────────────────────────────────────────────────────────────────
 builder.Services.AddControllers();
